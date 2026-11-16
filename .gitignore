@@ -4,6 +4,7 @@
 !/.gitattributes
 !/README.md
 !/CONTRIBUTING.md
+!/LICENSE
 !/docs/
 !/BAAD/
 /BAAD/*

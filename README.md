@@ -63,4 +63,4 @@ Start physical testing with the [board runbook](BAAD/docs/BOARD_TEST_RUNBOOK.md)
 
 ## Contributing and licensing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source and validation conventions and [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the included AMD linker script. No open-source license has been selected for the original project code. Vendor tools, IP, and Qt retain their respective license terms.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source and validation conventions. The original BAAD project code is licensed under the [MIT License](LICENSE). See [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the included AMD linker script; vendor tools, IP, Qt, and other third-party components retain their respective license terms.

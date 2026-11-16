@@ -5,7 +5,7 @@
 > Copyright (C) 2023 - 2025 Advanced Micro Devices, Inc. All Rights Reserved.
 > SPDX-License-Identifier: MIT
 
-The MIT license text for this component is reproduced below. This notice does not assign a license to the original BAAD project code.
+The MIT license text for this component is reproduced below. The original BAAD project code is separately licensed under the repository's root [MIT License](../LICENSE).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
