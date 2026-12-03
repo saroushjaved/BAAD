@@ -57,9 +57,9 @@ For a full hardware/firmware build, use [GETTING_STARTED.md](docs/GETTING_STARTE
 
 ## Validation status and limits
 
-The local September 2026 checkpoint records passing RTL, firmware-host, Qt-host, and MATLAB checks, plus routed hardware signoff. Those historical results are not fresh-clone verification and their generated evidence is not committed here. **Physical board acceptance remains pending.** Estimated power, offline analysis, and simulation must not be presented as measured board results.
+The local September 2026 checkpoint records passing RTL, firmware-host, Qt-host, and MATLAB checks, plus routed hardware signoff. **Hardware validation on the target ZCU102 board has now been completed.** The generated validation evidence is not committed to this source-only repository, and the historical results are not fresh-clone verification. Estimated power, offline analysis, and simulation must not be presented as measured board results.
 
-Start physical testing with the [board runbook](BAAD/docs/BOARD_TEST_RUNBOOK.md) and [results matrix](BAAD/docs/RESULTS_TEST_MATRIX.md). See [analysis documentation](BAAD/analysis/README.md) for capture integrity and interpretation limits and [IP validation review](BAAD/docs/IP_VALIDATION_REVIEW.md) for reviewed integration warnings.
+Board procedures and acceptance criteria are documented in the [board runbook](BAAD/docs/BOARD_TEST_RUNBOOK.md) and [results matrix](BAAD/docs/RESULTS_TEST_MATRIX.md). See [analysis documentation](BAAD/analysis/README.md) for capture integrity and interpretation limits and [IP validation review](BAAD/docs/IP_VALIDATION_REVIEW.md) for reviewed integration warnings.
 
 ## Contributing and licensing
 
