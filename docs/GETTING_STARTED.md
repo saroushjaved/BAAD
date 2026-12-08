@@ -41,4 +41,10 @@ Generated analysis outputs remain local. See `BAAD/analysis/README.md` for raw b
 
 Workstation-only packaging helpers and private provenance records are excluded. Distribute independently reviewed release artifacts with a manifest containing file hashes, tool versions, source revision, and validation status. Do not include personal paths, internal notes, or raw sessions without reviewing them first.
 
+To reproduce the Windows downloads for board build 26091301, supply its validated board package and the exact [Qt Base 6.11.1 source archive](https://download.qt.io/official_releases/qt/6.11/6.11.1/submodules/qtbase-everywhere-src-6.11.1.tar.xz). The output directory must be new.
+
+~~~powershell
+python BAAD/scripts/make_downloads.py --board-package path/to/BAAD_26091301_board_test --qt-source path/to/qtbase-everywhere-src-6.11.1.tar.xz --output release/downloads
+~~~
+
 JTAG programming and board acceptance follow `BAAD/docs/BOARD_TEST_RUNBOOK.md`; its package paths describe the expected release layout. Keep measurement sessions and release binaries outside source commits.

@@ -7,9 +7,9 @@ import os
 from pathlib import Path
 import vitis
 
-root = Path(os.environ["BAAD_FW_ROOT"]).resolve()
-workspace = Path(os.environ["BAAD_FW_WORKSPACE"]).resolve()
-xsa = Path(os.environ["BAAD_FW_XSA"]).resolve()
+root = Path(os.environ["BAAD_FW_ROOT"]).absolute()
+workspace = Path(os.environ["BAAD_FW_WORKSPACE"]).absolute()
+xsa = Path(os.environ["BAAD_FW_XSA"]).absolute()
 resume = os.environ.get("BAAD_FW_RESUME") == "1"
 platform_name = "baad_release_platform"
 app_name = "baad_release_firmware"

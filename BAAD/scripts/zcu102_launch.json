@@ -1,0 +1,65 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "tcf-debug",
+      "request": "launch",
+      "name": "BAAD ZCU102 JTAG",
+      "debugType": "baremetal-zu",
+      "attachToRunningTargetOptions": {
+        "targetSetupMode": "standalone",
+        "executeScript": true,
+        "scriptPath": ""
+      },
+      "autoAttachProcessChildren": false,
+      "target": {
+        "targetConnectionId": "Local",
+        "peersIniPath": "../../_ide/.peers.ini",
+        "context": "ZUPlus"
+      },
+      "pathMap": [],
+      "targetSetup": {
+        "resetSystem": true,
+        "programDevice": true,
+        "partialBitstream": false,
+        "skipRevisionCheck": false,
+        "device": { "plDevice": "Auto Detect", "psDevice": "Auto Detect" },
+        "enableRPUSplitMode": false,
+        "resetAPU": true,
+        "resetRPU": true,
+        "bitstreamFile": "",
+        "zuInitialization": {
+          "isFsbl": true,
+          "usingFSBL": {
+            "initWithFSBL": true,
+            "fsblFile": "",
+            "fsblExitSymbol": "XFsbl_Exit"
+          },
+          "usingPsuInit": {
+            "runPsuInit": false,
+            "plPowerup": true,
+            "psuInitTclFile": ""
+          }
+        },
+        "zuTraceOptions": {
+          "isSelected": false,
+          "scratchAddress": "0x60000",
+          "scratchSize": "0x60000",
+          "traceOutputPath": ""
+        },
+        "downloadElf": [
+          {
+            "core": "psu_cortexa53_0",
+            "resetProcessor": true,
+            "elfFile": "",
+            "stopAtEntry": false,
+            "isSelfRelocatingApp": false,
+            "relativeAddress": ""
+          }
+        ],
+        "crossTriggerBreakpoints": { "checks": [], "breakpoints": [] }
+      },
+      "internalConsoleOptions": "openOnSessionStart"
+    }
+  ]
+}

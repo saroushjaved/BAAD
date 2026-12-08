@@ -35,8 +35,13 @@ $log=Join-Path $OutputDirectory ('vitis_build_'+[DateTime]::UtcNow.ToString('yyy
 $manifest.log=$log
 $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $manifestPath
 try {
-    & $Vitis -s (Join-Path $PSScriptRoot 'build_firmware_vitis.py') 2>&1 | Tee-Object -FilePath $log
-    if($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $log -Pattern '^BAAD_FIRMWARE_BUILD_SUCCESS' -Quiet)) {
+    # The Windows Vitis launcher strips quoting from the Python script argument.
+    Push-Location $PSScriptRoot
+    try {
+        & $Vitis -s build_firmware_vitis.py 2>&1 | Tee-Object -FilePath $log
+        $vitisExit = $LASTEXITCODE
+    } finally { Pop-Location }
+    if($vitisExit -ne 0 -or !(Select-String -LiteralPath $log -Pattern '^BAAD_FIRMWARE_BUILD_SUCCESS' -Quiet)) {
         throw "Vitis build failed or did not reach completion marker. Inspect $log"
     }
     $appElf=Join-Path $workspace 'baad_release_firmware/build/baad_release_firmware.elf'
