@@ -9,6 +9,26 @@ An FPGA and software research implementation of real-time bandwidth-aware adapti
 
 The [release page](https://github.com/soroushjaved/BAAD/releases/tag/board-26091301) includes SHA-256 checksums and the corresponding Qt Base source.
 
+## BAAD in operation
+
+### Adaptive rate switching
+
+The ZCU102 telemetry shows the decimation factor `M` stepping down as the input span widens and stepping back up as it narrows. The middle row shows hysteresis around the `M = 8` threshold. The bottom row shows fallback to unity when no active bins are detected and recovery when the signal returns. Time is measured at host receipt.
+
+![Measured bandwidth and applied decimation factor over time during bidirectional switching, hysteresis, and fallback](docs/images/board_control.png)
+
+### Input and output spectra
+
+These spectra compare the full-rate I/Q signal entering the CIC with the decimated output at five input bandwidths. The selected factor is shown above each plot. Each trace averages three captured bursts.
+
+![Five measured spectra comparing CIC input and output for 2, 4, 8, 16 and 20 MHz spans](docs/images/board_spectra.png)
+
+### Clock-level controller timing
+
+The on-chip logic analyzer shows the qualifying `estimate_valid` pulse one clock before `decision_valid` and the rate command in both switching directions. At 62 MHz, that interval is **16.13 ns**.
+
+![ILA traces showing one clock cycle from qualifying bandwidth estimate to decimation command for both switching directions](docs/images/board_ila.png)
+
 ## ZCU102 validation results
 
 Three physical-board test sessions used internally generated multitone inputs at a nominal 62 MHz. Of 2,868 logged summaries, all **2,661 eligible steady-state records** reported the expected decimation factor. Eligibility required a valid record at least one second after a positive DDS configuration acknowledgment and before the next acknowledgment.

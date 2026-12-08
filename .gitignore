@@ -10,6 +10,11 @@
 !/docs/QT_DOWNLOAD.md
 !/docs/THIRD_PARTY_NOTICES.md
 !/docs/ZCU102_DOWNLOAD.md
+!/docs/images/
+/docs/images/*
+!/docs/images/board_control.png
+!/docs/images/board_spectra.png
+!/docs/images/board_ila.png
 !/BAAD/
 /BAAD/*
 !/BAAD/scripts/
