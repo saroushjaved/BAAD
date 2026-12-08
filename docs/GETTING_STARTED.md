@@ -2,40 +2,25 @@
 
 Run commands from the repository root. Supply paths matching your tool installation. Build dependencies are not vendored.
 
-## Software checks
+## Qt build
 
 ```powershell
-./BAAD/scripts/test_firmware.ps1 -Compiler 'C:/Qt/Tools/llvm-mingw1706_64/bin/clang.exe'
 ./BAAD/scripts/build_host.ps1 -Qt 'C:/Qt/6.11.1/llvm-mingw_64' -Compiler 'C:/Qt/Tools/llvm-mingw1706_64' -CMake 'C:/Qt/Tools/CMake_64/bin/cmake.exe' -Ninja 'C:/Qt/Tools/Ninja/ninja.exe'
 ```
 
-The host build compiles the app, executes tests, deploys dependencies, and checks startup with an offscreen smoke test. The firmware host tests use mocks; they do not exercise physical DMA or UART hardware.
+The host build compiles the app, executes tests, deploys dependencies, and checks startup with an offscreen smoke test.
 
 ## Hardware and firmware
 
 ```powershell
 $vivado = 'D:/Xilinx_2025.2/2025.2/Vivado/bin/vivado.bat'
-& $vivado -mode batch -notrace -source BAAD/scripts/run_unit_tests.tcl -tclargs fresh_clone
 & $vivado -mode batch -notrace -source BAAD/scripts/build_release_hw.tcl
-./BAAD/scripts/review_release_reports.ps1
 ./BAAD/scripts/build_firmware.ps1 -Vitis 'D:/Xilinx_2025.2/2025.2/Vitis/bin/vitis.bat'
 ```
 
-The hardware flow generates the block design from `main_bd.tcl`, applies `integrate_release.tcl`, and builds under `BAAD/build/hardware_release`. Firmware must be built against that output XSA. Never pair an old BSP/ELF with new hardware. Inspect all completion markers and timing/CDC/DRC reports; a zero process exit code alone is insufficient.
+The hardware flow generates the block design from `main_bd.tcl`, applies `integrate_release.tcl`, and builds under `BAAD/build/hardware_release`. Build the firmware against that output XSA and check the timing, CDC, and DRC reports before programming.
 
-For source inspection only, append `-tclargs project_only` to the hardware build command. This creates the project in the same output directory; inspect and use the resume flow for subsequent implementation rather than repeating initial creation.
-
-## MATLAB
-
-From MATLAB with the repository root as the current directory:
-
-```matlab
-addpath(fullfile(pwd, 'BAAD', 'analysis'));
-results = run_baad_analysis();
-tests = run_analysis_tests();
-```
-
-Generated analysis outputs remain local. See `BAAD/analysis/README.md` for raw burst analysis.
+To generate the editable Vivado project, append `-tclargs project_only` to the hardware build command. Use `resume_release_hw.tcl` to continue implementation in that project.
 
 ## Release artifacts
 
@@ -47,4 +32,4 @@ To reproduce the Windows downloads for board build 26091301, supply its validate
 python BAAD/scripts/make_downloads.py --board-package path/to/BAAD_26091301_board_test --qt-source path/to/qtbase-everywhere-src-6.11.1.tar.xz --output release/downloads
 ~~~
 
-JTAG programming and board acceptance follow `BAAD/docs/BOARD_TEST_RUNBOOK.md`; its package paths describe the expected release layout. Keep measurement sessions and release binaries outside source commits.
+See the [ZCU102 package instructions](ZCU102_DOWNLOAD.md) for JTAG programming.

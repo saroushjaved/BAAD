@@ -25,7 +25,7 @@ FPGA_FILES = {
     "firmware/zynqmp_fsbl.elf", "firmware/pmufw.elf",
 }
 QT_FILES = {
-    "host/BAAD_Software_Control_UI.exe", "host/baad_host_tests.exe",
+    "host/BAAD_Software_Control_UI.exe",
     "host/Qt6Core.dll", "host/Qt6Gui.dll", "host/Qt6Widgets.dll",
     "host/libc++.dll", "host/libunwind.dll", "host/qt.conf",
     "host/platforms/qwindows.dll", "host/platforms/qoffscreen.dll",
