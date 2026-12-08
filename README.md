@@ -41,7 +41,7 @@ Three physical-board test sessions used internally generated multitone inputs at
 | 16 | 16.0449 | 621 | 2 | 31.000 |
 | 20 | 20.0410 | 405 | 2 | 31.000 |
 
-The maximum absolute mean span error was **0.659%**. Fifteen pre-CIC and fifteen post-CIC bursts gave **122,880 complex samples** and verified the cadence above from sample spacing. The control tests exercised bidirectional adaptation, hysteresis, fallback and recovery. ILA traces showed **one clock cycle (16.13 ns)** from the qualifying estimate to the controller command in the two observed switching directions. This interval excludes FFT acquisition, rate commitment and CIC settling.
+The maximum absolute mean span error was **0.659%**. Fifteen pre-CIC and fifteen post-CIC bursts gave **122,880 complex samples** and verified the output cadence from sample spacing.
 
 | Post-route metric | Isolated BAAD chain | Complete board design |
 | --- | ---: | ---: |
@@ -52,7 +52,7 @@ The maximum absolute mean span error was **0.659%**. Fifteen pre-CIC and fifteen
 | Global worst setup slack | +7.892 ns | +1.567 ns |
 | Estimated on-chip power | — | 3.714 W |
 
-The full board includes the processing system interfaces, DMA, capture and debug logic. The power value is a Vivado estimate. Nine RTL testbenches passed, including **60,010** independent CIC convolution comparisons. A separate same-module synthesis comparison found **16.5–23.9%** more LUTs for the runtime CIC than for the fixed filtered modes. The measured scope is the on-chip multitone path and sample cadence. RF front-end performance, sustained UART throughput, and power consumption were outside those tests.
+The full board includes the processing system interfaces, DMA, capture and debug logic. Nine RTL testbenches passed, including **60,010** independent CIC convolution comparisons. The same-module synthesis comparison found **16.5–23.9%** more LUTs for the runtime CIC than for the fixed filtered modes.
 
 ## Rebuild from source
 
